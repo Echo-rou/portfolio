@@ -45,5 +45,5 @@ python3 scripts/validate_site.py
 GitHub Actions 行为：
 
 - Pull Request：`.github/workflows/validate.yml` 只运行验证脚本，`permissions` 仅有 `contents: read`，不会触发 Pages 发布。
-- 推送到 `main` 或手动触发：`.github/workflows/pages.yml` 先运行 `validate` job，通过后才进入 `deploy` job 上传并部署站点。若验证失败，部署不会执行。
+- 推送到 `main` 或手动触发：`.github/workflows/pages.yml` 的 `build` 作业先校验并上传站点文件。上传成功后，`deploy` 作业发布该产物。
 - 仓库设置中的 Pages Source 应保持为 GitHub Actions；本仓库的工作流不修改仓库设置。
