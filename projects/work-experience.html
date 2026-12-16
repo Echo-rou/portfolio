@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="工作经验库 Flutter 版项目详情：本地优先、HTTPS 局域网同步、工程决策、安全边界与源码链接。">
+  <meta name="theme-color" content="#f4f3ed">
+  <link rel="canonical" href="https://echo-rou.github.io/portfolio/projects/work-experience.html">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+  <title>工作经验库 Flutter 版 | 廖绪洲作品集</title>
+</head>
+<body class="detail-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html#hero"><span class="brand-mark" aria-hidden="true">廖</span>廖绪洲</a>
+      <nav aria-label="主导航">
+        <a href="../index.html#portfolio">项目</a>
+        <a href="../index.html#achievements">竞赛</a>
+        <a href="../index.html#about">关于</a>
+        <a href="../index.html#skills">技术</a>
+        <a href="../index.html#contact">联系</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-github" href="https://github.com/Echo-rou">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="print-button" type="button" data-print hidden aria-label="打印当前页面或导出为 PDF" title="打印当前页面或导出为 PDF">打印 / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="detail-hero" aria-labelledby="detail-title">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html#portfolio">作品集</a><span aria-hidden="true">/</span><span>工作经验库 Flutter 版</span></p>
+        <p class="hero-kicker">本地优先应用</p>
+        <h1 id="detail-title">工作经验库 Flutter 版</h1>
+        <p class="detail-lead">面向 Windows 桌面与 iPhone PWA 的本地优先记录工具。支持 Markdown、标签、分类、搜索、回收站和 .dwr 导入导出；两端离线可用，回到同一可信局域网后通过 HTTPS 自动双向同步。</p>
+        <div class="detail-meta">
+          <p><strong>技术栈</strong> Flutter · Windows 桌面 · iPhone PWA · 本地存储 · HTTPS 局域网同步</p>
+          <p><strong>公开源码</strong> <a class="text-link" href="https://github.com/Echo-rou/work-experience-flutter">Echo-rou/work-experience-flutter <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="detail-actions">
+          <a class="button button-primary" href="https://github.com/Echo-rou/work-experience-flutter#readme">查看完整 README <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="../index.html#portfolio">返回作品集</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap detail-layout" aria-label="项目详情">
+      <aside class="detail-toc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <ol>
+          <li><a href="#decisions">工程决策</a></li>
+          <li><a href="#sync">同步架构</a></li>
+          <li><a href="#verification">验证方式</a></li>
+          <li><a href="#limits">安全边界</a></li>
+          <li><a href="#source">源码与文档</a></li>
+        </ol>
+      </aside>
+
+      <div class="detail-content">
+        <section id="decisions" class="detail-section" aria-labelledby="decisions-title">
+          <h2 id="decisions-title">工程决策</h2>
+          <div class="decision-grid">
+            <article>
+              <h3>本地优先，两端各有完整副本</h3>
+              <p>Windows 桌面端与 iPhone PWA 在电脑离线时各自读写本地副本；恢复同一可信局域网后自动双向同步。主文件损坏时 Windows 会尝试从最近有效备份恢复，并保留损坏文件供排查。</p>
+            </article>
+            <article>
+              <h3>应用专用 HTTPS 与设备配对</h3>
+              <p>Windows 自动生成应用专用 HTTPS 根证书，根私钥不可导出；iPhone 安装描述文件并只信任对应根证书，再用 8 位配对码完成安全配对。</p>
+            </article>
+            <article>
+              <h3>可移植记录格式</h3>
+              <p>记录支持 Markdown、标签、分类、搜索和回收站；提供 .dwr 导入导出，Windows 本地保存 JSON 并轮换保留最近 5 份备份，便于备份和迁移。</p>
+            </article>
+            <article>
+              <h3>网络变化后可重新连接</h3>
+              <p>换 Wi-Fi 或电脑局域网 IP 改变后，可在 iPhone 主屏幕应用的 LAN Sync 填入 Windows 当前显示的 Secure App URL 和配对码，再执行 Reconnect，保留手机本地资料。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="sync" class="detail-section" aria-labelledby="sync-title">
+          <h2 id="sync-title">同步架构</h2>
+          <figure class="detail-figure">
+            <img src="../assets/sync-arch.svg" width="860" height="300" alt="Flutter 工作经验库的同步架构：Windows 桌面端与 iPhone PWA 各存本地副本，通过可信局域网 HTTPS 自动双向同步">
+            <figcaption>Windows 桌面端 ↔ iPhone PWA：本地优先存储、应用专用 HTTPS 根证书、8 位配对码与局域网双向同步。</figcaption>
+          </figure>
+          <ul class="limit-list">
+            <li>iPhone 使用 Safari 打开 Windows 应用显示的 Setup URL，安装并信任证书描述文件，然后进入安全配对页。</li>
+            <li>首次同步完成后可添加到主屏幕；电脑离线时仍可查看和编辑本机副本。</li>
+            <li>Windows 交付使用打包脚本，先运行静态检查和测试，再生成包含 DLL、数据文件和资源的 Release 目录。</li>
+          </ul>
+        </section>
+
+        <section id="verification" class="detail-section" aria-labelledby="verification-title">
+          <h2 id="verification-title">验证方式</h2>
+          <div class="metric-cards">
+            <article class="metric-card">
+              <p class="metric-value">Windows <span>本地</span></p>
+              <p class="metric-label">README 开发命令</p>
+              <p><code>flutter pub get</code>、<code>flutter run -d windows</code>、<code>flutter test</code>、<code>flutter analyze</code>。</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-value">离线 <span>可用性</span></p>
+              <p class="metric-label">README 验收提示</p>
+              <p>安装主屏幕应用后，在 Settings → Offline Availability 确认 <code>Offline launch: Ready</code>；同步前保留手机本地副本。</p>
+            </article>
+          </div>
+          <p class="detail-note">以上是项目 README 提供的验证与使用方式；本作品集没有重新运行 Flutter 应用或 iPhone 真机测试。</p>
+        </section>
+
+        <section id="limits" class="detail-section" aria-labelledby="limits-title">
+          <h2 id="limits-title">安全边界与已知限制</h2>
+          <ul class="limit-list">
+            <li>PWA 的 Screen Lock 只是界面锁，不是加密；.dwr、Windows JSON 和 iPhone IndexedDB 均没有应用级加密。</li>
+            <li>Windows 可执行文件当前未做代码签名；正式广泛分发时应使用可信代码签名证书。</li>
+            <li>HTTP 安装引导页不携带访问密钥；配对码只通过已验证的 HTTPS 页面提交，配对码和访问密钥有失败频率限制。</li>
+            <li>iPhone 交付方式是 PWA，不需要 App Store；原生 iOS/macOS 构建需要 Mac 与 Xcode。</li>
+          </ul>
+        </section>
+
+        <section id="source" class="detail-section" aria-labelledby="source-title">
+          <h2 id="source-title">源码与文档</h2>
+          <ul class="source-list">
+            <li><a class="text-link" href="https://github.com/Echo-rou/work-experience-flutter">项目仓库与同步说明 <span aria-hidden="true">↗</span></a></li>
+            <li><a class="text-link" href="https://github.com/Echo-rou/work-experience-flutter#安全与隐私">README：安全与隐私 <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><p>© 2026 廖绪洲</p><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>
