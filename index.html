@@ -70,7 +70,7 @@
       <div class="section-heading">
         <div>
           <h2 id="projects-title">作品集</h2>
-          <p class="section-intro">三个公开项目，分别对应端侧视觉、局域网协作和本地优先应用。支持按关键词与类别筛选；每个项目都链接到工程决策、验证口径和公开源码。</p>
+          <p class="section-intro">四个公开项目，覆盖端侧视觉、局域网协作、本地优先应用和数学建模。支持按关键词与类别筛选；每个项目都链接到工程决策、验证口径和公开源码。</p>
         </div>
         <a class="text-link" href="https://github.com/Echo-rou?tab=repositories">全部公开仓库 <span aria-hidden="true">↗</span></a>
       </div>
@@ -90,11 +90,12 @@
               <button class="filter-button" type="button" data-filter="vision" aria-pressed="false" aria-controls="project-list">嵌入式视觉</button>
               <button class="filter-button" type="button" data-filter="lan-app" aria-pressed="false" aria-controls="project-list">局域网应用</button>
               <button class="filter-button" type="button" data-filter="local-first" aria-pressed="false" aria-controls="project-list">本地优先应用</button>
+              <button class="filter-button" type="button" data-filter="modeling" aria-pressed="false" aria-controls="project-list">数学建模</button>
             </div>
           </fieldset>
         </div>
         <div class="controls-footer">
-          <p class="project-status" id="project-status" role="status" aria-live="polite">显示全部 3 个项目</p>
+          <p class="project-status" id="project-status" role="status" aria-live="polite">显示全部 4 个项目</p>
           <button class="reset-button" type="button" data-reset>清除筛选</button>
         </div>
       </form>
@@ -169,12 +170,32 @@
               </div>
             </div>
           </article>
+
+          <article class="project" id="project-shuweibei-2026-b" data-project-card data-category="modeling"
+            data-search="数维杯 数学建模 2026 秋季赛 B 题 无人机定位 UAV 移动观测车 方位角 遮挡 调度 最晚启动 连续优化 蒙特卡洛 随机抽样 Wilson 区间">
+            <img src="assets/shuweibei-site.png" width="941" height="895" loading="lazy"
+              alt="数维杯 B 题场地示意，包含建筑轮廓、观测车初始位置与告警点地面投影">
+            <div class="project-content">
+              <p class="project-type">数学建模</p>
+              <h3>协同移动观测车的无人机定位</h3>
+              <p class="project-summary">2026 数维杯秋季赛 B 题三人团队作品：在建筑遮挡的场地内，用移动观测车的方位角观测完成站位可见性、双车交会定位与调度、指向误差传播和扰动恢复四问建模，提交英文论文与可复现代码。</p>
+              <ul class="tech-list" aria-label="技术栈"><li>Python</li><li>NumPy</li><li>SciPy</li><li>网格搜索与连续优化</li><li>蒙特卡洛</li></ul>
+              <ul class="project-evidence" aria-label="公开验证摘要">
+                <li>最终提交论文记录：0.25 m 网格圆形净空可观测站 90,437 个（矩形外扩 90,412 个）。</li>
+                <li>2.5 m 网格冻结排程最晚启动 10.8351 s（最近分配基线 26.2500 s）；62 个设计场景 49 胜、11 负、2 平。</li>
+              </ul>
+              <div class="project-links">
+                <a class="button button-small button-primary" href="projects/shuweibei-2026-b.html">查看项目详情</a>
+                <a class="text-link" href="https://github.com/Echo-rou/shuweibei-2026-b">论文与复现代码 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
       <div class="empty-state" data-project-empty hidden>
         <h3>没有匹配的项目</h3>
-        <p>试试更短的关键词，或清除筛选查看全部 3 个项目。</p>
+        <p>试试更短的关键词，或清除筛选查看全部 4 个项目。</p>
         <button class="button button-small button-primary" type="button" data-reset-empty>清除筛选并显示全部</button>
       </div>
     </section>

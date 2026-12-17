@@ -26,6 +26,7 @@ REQUIRED_FILES = [
     "projects/ballvision.html",
     "projects/lan-review.html",
     "projects/work-experience.html",
+    "projects/shuweibei-2026-b.html",
 ]
 
 REQUIRED_INDEX_IDS = [
@@ -39,6 +40,7 @@ REQUIRED_INDEX_IDS = [
     "project-ballvision",
     "project-lan-review",
     "project-work-experience",
+    "project-shuweibei-2026-b",
 ]
 
 REQUIRED_PUBLIC_LINKS = [
@@ -46,6 +48,7 @@ REQUIRED_PUBLIC_LINKS = [
     "https://github.com/Echo-rou/edc2026-h-vision#11-fps-与延迟指标",
     "https://github.com/Echo-rou/lan-review-tool",
     "https://github.com/Echo-rou/work-experience-flutter",
+    "https://github.com/Echo-rou/shuweibei-2026-b",
 ]
 
 REQUIRED_TEXT = [
@@ -269,6 +272,7 @@ def main() -> int:
         "projects/ballvision.html": ["decisions", "pipeline", "verification", "limits", "source"],
         "projects/lan-review.html": ["decisions", "flow", "verification", "limits", "source"],
         "projects/work-experience.html": ["decisions", "sync", "verification", "limits", "source"],
+        "projects/shuweibei-2026-b.html": ["decisions", "pipeline", "verification", "limits", "source"],
     }
     for relative, anchors in detail_anchors.items():
         path = (ROOT / relative).resolve()
